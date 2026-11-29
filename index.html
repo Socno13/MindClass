@@ -440,7 +440,8 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
                   <select id="taskSubject" class="sm:col-span-4 bg-darkBg border border-borderBg rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
                     <option value="Comunicación">Comunicación</option>
                     <option value="Matemática">Matemática</option>
-                    <option value="CyT(Ciencia y Tecnología)">CyT (Ciencia y Tecnología)</option>
+                    <option value="Ciencia y Tecnología">Ciencia y Tecnología</option>
+                    <option value="Ciencias Sociales">Ciencias Sociales</option>
                     <option value="DPCC (Desarrollo Personal Ciudadanía y Cívica)">DPCC</option>
                     <option value="Educ.Financiera">Educ. Financiera</option>
                     <option value="Educ.Física">Educ. Física</option>
@@ -652,7 +653,8 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
           <select id="pubSubject" required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
             <option value="Comunicación">Comunicación</option>
             <option value="Matemática">Matemática</option>
-            <option value="CyT(Ciencia y Tecnología)">CyT (Ciencia y Tecnología)</option>
+            <option value="Ciencia y Tecnología">Ciencia y Tecnología</option>
+            <option value="Ciencias Sociales">Ciencias Sociales</option>
             <option value="DPCC (Desarrollo Personal Ciudadanía y Cívica)">DPCC (Desarrollo Personal Ciudadanía y Cívica)</option>
             <option value="Educ.Financiera">Educ. Financiera</option>
             <option value="Educ.Física">Educ. Física</option>
@@ -1411,7 +1413,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
         
         const defaultCards = {
           fc1: { subject: "Matemática", title: "¿Cuál es la fórmula de la diferencia de cuadrados?", content: "a² - b² = (a + b) (a - b)", isExample: true },
-          fc2: { subject: "CyT(Ciencia y Tecnología)", title: "¿Qué mide la aceleración en el MRUV?", content: "El cambio de velocidad por cada unidad de tiempo.", isExample: true }
+          fc2: { subject: "Ciencia y Tecnología", title: "¿Qué mide la aceleración en el MRUV?", content: "El cambio de velocidad por cada unidad de tiempo.", isExample: true }
         };
         
         const cardsToRender = data ? { ...defaultCards, ...data } : defaultCards;
