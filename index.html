@@ -518,7 +518,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
                   <i class="fa-solid fa-users"></i> Colaborativo
                 </div>
                 <h3 class="font-bold text-white text-base">Aprende Junto - Banco Escolar</h3>
-                <p class="text-xs text-slate-400">Consulta dudas, repasa con flashcards interactivas o comparte apuntes con todo el colegio.</p>
+                <p class="text-xs text-slate-400">Consulta dudas, responde en hilos colaborativos, repasa con flashcards o comparte apuntes.</p>
               </div>
               <button type="button" onclick="openPublishModal()" class="bg-accentBlue hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-lg shadow-accentBlue/25 flex items-center gap-2 self-start md:self-center">
                 <i class="fa-solid fa-plus"></i><span id="publishBtnText">Publicar Duda</span>
@@ -534,7 +534,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
 
             <!-- Contenido de Dudas -->
             <div id="sub-dudas" class="aprende-sub-sec space-y-4">
-              <div id="qFeedContainer" class="space-y-3">
+              <div id="qFeedContainer" class="space-y-4">
                 <p class="text-xs text-slate-500 text-center py-8">Cargando publicaciones...</p>
               </div>
             </div>
@@ -777,6 +777,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
     let currentUser = JSON.parse(localStorage.getItem('mindclass_user')) || null;
     let currentAprendeTab = 'dudas';
     let currentTaskFilter = 'all';
+    const openThreads = {};
 
     function getUserUniqueKey() {
       if (!currentUser || !currentUser.email) return null;
@@ -1263,11 +1264,52 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
         voters: {}
       };
 
-      database.ref(targetNode).push(newItem).then(() => {
+      database.ref(targetNode).push(newItem).then((ref) => {
+        if (currentAprendeTab === 'dudas' && ref && ref.key) {
+          openThreads[ref.key] = true;
+        }
         togglePublishModal(false);
         document.getElementById('pubTitle').value = '';
         document.getElementById('pubContent').value = '';
         showToast("Publicado correctamente en Aprende Junto", "success");
+      });
+    }
+
+    // HILO DE RESPUESTAS EN DUDAS
+    function toggleDudaThread(dudaKey) {
+      openThreads[dudaKey] = !openThreads[dudaKey];
+      const threadBox = document.getElementById('thread-box-' + dudaKey);
+      const chevron = document.getElementById('thread-chevron-' + dudaKey);
+      if (threadBox) {
+        if (openThreads[dudaKey]) threadBox.classList.remove('hidden');
+        else threadBox.classList.add('hidden');
+      }
+      if (chevron) {
+        if (openThreads[dudaKey]) chevron.classList.add('rotate-180');
+        else chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function handleAddDudaReply(e, dudaKey) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const input = document.getElementById('reply-input-' + dudaKey);
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+
+      openThreads[dudaKey] = true;
+
+      const replyData = {
+        text: text,
+        author: currentUser.name,
+        authorGrade: currentUser.grade || '',
+        authorEmail: currentUser.email || '',
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+      };
+
+      database.ref(`aprendeJunto/dudas/${dudaKey}/replies`).push(replyData).then(() => {
+        if (input) input.value = '';
+        showToast("Respuesta agregada al hilo", "success");
       });
     }
 
@@ -1289,6 +1331,37 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
           const voters = item.voters || {};
           const hasVoted = userKey && voters[userKey];
 
+          const repliesObj = item.replies || {};
+          const replyKeys = Object.keys(repliesObj);
+          const replyCount = replyKeys.length;
+          const isOpen = openThreads[key] !== undefined ? openThreads[key] : replyCount > 0;
+
+          let repliesHTML = '';
+          if (replyCount === 0) {
+            repliesHTML = '<p class="text-[11px] text-slate-500 italic py-1">Aún no hay respuestas en este hilo. ¡Sé el primero en ayudar!</p>';
+          } else {
+            repliesHTML = replyKeys.map(rKey => {
+              const rep = repliesObj[rKey];
+              const isAuthor = rep.authorEmail && rep.authorEmail === item.authorEmail;
+              const timeStr = rep.timestamp
+                ? new Date(rep.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                : '';
+              return `
+                <div class="bg-darkBg/90 border border-borderBg/80 rounded-xl p-3 space-y-1">
+                  <div class="flex items-center justify-between gap-2 text-[10px]">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-bold ${isAuthor ? 'text-accentBlue' : 'text-emerald-400'}">${escapeHTML(rep.author)}</span>
+                      ${isAuthor ? '<span class="px-1.5 py-0.2 rounded bg-accentBlue/15 text-accentBlue border border-accentBlue/30 text-[9px] font-bold">Autor</span>' : ''}
+                      ${rep.authorGrade ? `<span class="text-slate-500">• ${escapeHTML(rep.authorGrade)}</span>` : ''}
+                    </div>
+                    <span class="text-slate-500">${timeStr}</span>
+                  </div>
+                  <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-line">${escapeHTML(rep.text)}</p>
+                </div>
+              `;
+            }).join('');
+          }
+
           const card = document.createElement('div');
           card.className = "bg-cardBg border border-borderBg hover:border-slate-600 rounded-2xl p-5 space-y-3 transition-colors";
           card.innerHTML = `
@@ -1297,12 +1370,33 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,s
               <span class="text-[10px] text-slate-500">${new Date(item.timestamp || Date.now()).toLocaleDateString()}</span>
             </div>
             <h3 class="font-bold text-white text-sm">${escapeHTML(item.title)}</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(item.content)}</p>
-            <div class="flex items-center justify-between pt-2.5 border-t border-borderBg text-xs text-slate-400">
+            <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHTML(item.content)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-borderBg text-xs text-slate-400">
               <span>Por: <strong class="text-slate-200">${escapeHTML(item.author)}</strong></span>
-              <button type="button" onclick="toggleLike('dudas', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1.5 transition-colors">
-                <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i><span>Útil (${item.likes || 0})</span>
-              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleDudaThread('${key}')" class="text-slate-300 hover:text-white bg-darkBg hover:bg-borderBg/60 border border-borderBg px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 transition-colors">
+                  <i class="fa-regular fa-comment-dots text-accentBlue"></i>
+                  <span>Hilo (${replyCount})</span>
+                  <i id="thread-chevron-${key}" class="fa-solid fa-chevron-down text-[9px] transition-transform ${isOpen ? 'rotate-180' : ''}"></i>
+                </button>
+                <button type="button" onclick="toggleLike('dudas', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1.5 transition-colors">
+                  <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i><span>Útil (${item.likes || 0})</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hilo de Respuestas -->
+            <div id="thread-box-${key}" class="${isOpen ? '' : 'hidden'} pt-2 pl-3 border-l-2 border-accentBlue/40 space-y-2.5">
+              <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1">
+                ${repliesHTML}
+              </div>
+              <form onsubmit="handleAddDudaReply(event, '${key}')" class="flex gap-2 items-center pt-1">
+                <input type="text" id="reply-input-${key}" placeholder="Escribe una respuesta o explicación al hilo..." required autocomplete="off" class="flex-1 bg-darkBg border border-borderBg rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accentBlue">
+                <button type="submit" class="bg-accentBlue hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+                  <span>Responder</span>
+                  <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                </button>
+              </form>
             </div>
           `;
           container.appendChild(card);
