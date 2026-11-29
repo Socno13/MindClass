@@ -15,13 +15,17 @@
   tailwind.config = {
     theme: {
       extend: {
+        fontFamily: {
+          sans: ['Outfit', 'system-ui', 'sans-serif']
+        },
         colors: {
           brandBg: '#eae8fc',
-          cardBg: '#1e1c36',
-          borderBg: '#2f2c52',
+          cardBg: '#1c1a34',
+          cardHover: '#232040',
+          borderBg: '#2e2b52',
           accentBlue: '#258bf6',
-          darkBg: '#131126',
-          sidebarBg: '#181630',
+          darkBg: '#110f24',
+          sidebarBg: '#17152e',
           pinkAccent: '#ff2d5f'
         }
       }
@@ -29,96 +33,146 @@
   }
 </script>
 <style>
-:root{--bg:#eae8fc;--pink:#ff2d5f;--blue:#258bf6}
+:root{
+  --bg:#eae8fc;
+  --pink:#ff2d5f;
+  --blue:#258bf6;
+  --ink:#1a1833;
+  --muted:#524e7a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
 
-.custom-scrollbar::-webkit-scrollbar { width: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: #131126; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: #2f2c52; border-radius: 4px; }
+/* Scrollbar sutil y moderno */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(17,15,36,0.6); border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #36325e; border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #4a457d; }
+
+/* Fondo decorativo sutil en portada */
+#landingView{
+  position:relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(37,139,246,0.12), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(255,45,95,0.10), transparent 42%),
+    var(--bg);
+}
 
 /* Header principal */
-.top-nav{padding:2rem 5vw 0;display:flex;align-items:center;justify-space-between}
-.brand-box{display:flex;align-items:center;gap:1.2rem}
-.logo-icon{width:64px;height:64px;background:#fff;border-radius:20px;display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,139,246,0.25);padding:10px}
-.brand-title{font-size:1.8rem;font-weight:900;color:#1a1833;line-height:1;letter-spacing:-0.02em}
-.brand-sub{font-size:0.85rem;font-weight:700;color:#6b6794;margin-top:3px;letter-spacing:0.02em}
+.top-nav{padding:1.75rem 5vw 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand-box{display:flex;align-items:center;gap:1rem}
+.logo-icon{width:58px;height:58px;background:#fff;border-radius:18px;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,139,246,0.22);padding:9px;border:1px solid rgba(255,255,255,0.9)}
+.brand-title{font-size:1.7rem;font-weight:900;color:var(--ink);line-height:1;letter-spacing:-0.02em}
+.brand-sub{font-size:0.8rem;font-weight:700;color:#66628f;margin-top:4px;letter-spacing:0.04em}
 
-.badge-tag{background:#fff;padding:0.5rem 1.2rem;border-radius:999px;font-size:0.85rem;font-weight:700;color:#332f5e;box-shadow:0 4px 14px rgba(0,0,0,0.06);display:flex;align-items:center;gap:8px}
-.badge-dot{width:9px;height:9px;border-radius:50%;background:#10b981}
+.badge-tag{background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);padding:0.5rem 1.15rem;border-radius:999px;font-size:0.82rem;font-weight:700;color:#332f5e;box-shadow:0 4px 16px rgba(26,24,51,0.06);display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.8)}
+.badge-dot{width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,0.18)}
 
 /* Layout Principal Grid */
-.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:4vw;align-items:center;padding:2.5rem 5vw 4rem;min-height:calc(100vh - 120px)}
+.hero-grid{display:grid;grid-template-columns:1.12fr 0.88fr;gap:4vw;align-items:center;padding:2.2rem 5vw 3.5rem;min-height:calc(100vh - 104px)}
 
 /* Textos Grandes a la izquierda */
 .hero-left{display:flex;flex-direction:column;align-items:flex-start}
-.greeting-title{font-size:clamp(4rem, 7.2vw, 6.8rem);font-weight:900;line-height:0.95;color:#1a1833;letter-spacing:-0.035em}
-.greeting-title span.hl-brand{color:#1a1833;display:block}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(37,139,246,0.12);color:#1b6ec2;font-size:0.8rem;font-weight:800;padding:0.4rem 0.95rem;border-radius:999px;margin-bottom:1.2rem;letter-spacing:0.02em}
+.greeting-title{font-size:clamp(3.3rem, 6.6vw, 6.2rem);font-weight:900;line-height:0.96;color:var(--ink);letter-spacing:-0.035em}
+.greeting-title span.hl-brand{
+  display:block;
+  background:linear-gradient(135deg, #1a1833 25%, #258bf6 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
 
-.hero-desc{margin:2.2rem 0 2.5rem;font-size:1.35rem;font-weight:600;color:#433f6c;max-width:38rem;line-height:1.48}
+.hero-desc{margin:1.75rem 0 2.1rem;font-size:1.22rem;font-weight:500;color:var(--muted);max-width:37rem;line-height:1.55}
 
 /* Botón llamativo de Google */
-.gbtn-large{display:inline-flex;align-items:center;gap:1.3rem;width:100%;max-width:34rem;padding:1.2rem 1.8rem;border:0;border-radius:22px;cursor:pointer;font:800 1.2rem 'Outfit',sans-serif;color:#fff;background:linear-gradient(135deg,#ff2d5f,#e0334f);box-shadow:0 16px 38px rgba(255,45,95,0.38);transition:transform 0.2s, box-shadow 0.2s}
-.gbtn-large:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(255,45,95,0.48)}
-.gt-box{width:50px;height:50px;border-radius:16px;background:#fff;display:grid;place-items:center;flex-shrink:0}
-.gt-box i{font-style:normal;font-weight:800;font-size:1.6rem;color:#4285f4}
-.gx-text b{display:block;font-size:1.2rem;letter-spacing:-0.01em;text-align:left}
-.gx-text small{display:block;font-size:0.85rem;font-weight:500;opacity:0.95;text-align:left}
-.gbtn-arrow{width:26px;height:26px;margin-left:auto;flex-shrink:0}
+.gbtn-large{display:inline-flex;align-items:center;gap:1.2rem;width:100%;max-width:33rem;padding:1.05rem 1.55rem;border:0;border-radius:22px;cursor:pointer;font:800 1.15rem 'Outfit',sans-serif;color:#fff;background:linear-gradient(135deg,#ff2d5f,#e0284c);box-shadow:0 16px 36px rgba(255,45,95,0.34);transition:transform 0.2s, box-shadow 0.2s}
+.gbtn-large:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(255,45,95,0.44)}
+.gbtn-large:active{transform:translateY(0)}
+.gt-box{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+.gt-box i{font-style:normal;font-weight:900;font-size:1.5rem;color:#4285f4}
+.gx-text b{display:block;font-size:1.15rem;letter-spacing:-0.01em;text-align:left}
+.gx-text small{display:block;font-size:0.83rem;font-weight:500;opacity:0.95;text-align:left}
+.gbtn-arrow{width:24px;height:24px;margin-left:auto;flex-shrink:0;transition:transform 0.2s}
+.gbtn-large:hover .gbtn-arrow{transform:translateX(4px)}
 
-.note-mail{margin-top:1.8rem;font-size:1.05rem;font-weight:600;color:#433f6c;display:flex;align-items:center;gap:10px}
+.note-mail{margin-top:1.35rem;font-size:0.95rem;font-weight:600;color:#4c4875;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+
+/* Chips de beneficios rápidos en portada */
+.hero-features{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.75rem}
+.feat-chip{background:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.9);color:#2d2954;font-size:0.8rem;font-weight:700;padding:0.45rem 0.9rem;border-radius:12px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 4px 12px rgba(26,24,51,0.04)}
 
 /* Carrusel Visual a la Derecha */
-.carousel-card{position:relative;width:100%;height:clamp(420px,62vh,560px);border-radius:32px;overflow:hidden;box-shadow:0 25px 60px rgba(40,30,100,0.18);border:4px solid #fff}
-.c-slide{position:absolute;inset:0;opacity:0;transition:opacity 0.7s ease-in-out}
-.c-slide.active{opacity:1;z-index:2}
+.carousel-card{position:relative;width:100%;height:clamp(420px,60vh,550px);border-radius:30px;overflow:hidden;box-shadow:0 24px 56px rgba(26,24,51,0.18);border:4px solid #fff;background:#17152e}
+.c-slide{position:absolute;inset:0;opacity:0;transition:opacity 0.65s ease-in-out;pointer-events:none}
+.c-slide.active{opacity:1;z-index:2;pointer-events:auto}
 .c-slide img{width:100%;height:100%;object-fit:cover}
 
-.c-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(19,17,38,0.88) 0%, rgba(19,17,38,0.15) 60%, rgba(19,17,38,0) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:2rem}
+.c-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(17,15,36,0.92) 0%, rgba(17,15,36,0.22) 58%, rgba(17,15,36,0.05) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:1.85rem}
 
-.top-badge{align-self:flex-start;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);padding:0.4rem 0.9rem;border-radius:12px;font-size:0.75rem;font-weight:700;color:#1a1833;display:flex;align-items:center;gap:8px}
-.top-badge span{color:#6b6794;font-weight:500}
+.top-badge{align-self:flex-start;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);padding:0.4rem 0.9rem;border-radius:12px;font-size:0.74rem;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.top-badge span{color:#6b6794;font-weight:600}
 
-.bottom-info{color:#fff}
-.category-pill{display:inline-block;background:#ff2d5f;color:#fff;font-size:0.7rem;font-weight:800;text-transform:uppercase;padding:0.25rem 0.7rem;border-radius:8px;margin-bottom:0.6rem;letter-spacing:0.05em}
-.bottom-info h3{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:0.4rem}
-.bottom-info p{font-size:0.9rem;color:rgba(255,255,255,0.85);font-weight:500}
+.bottom-info{color:#fff;padding-bottom:1.1rem}
+.category-pill{display:inline-block;background:var(--pink);color:#fff;font-size:0.7rem;font-weight:800;text-transform:uppercase;padding:0.25rem 0.7rem;border-radius:8px;margin-bottom:0.55rem;letter-spacing:0.05em}
+.bottom-info h3{font-size:1.45rem;font-weight:800;line-height:1.2;margin-bottom:0.35rem}
+.bottom-info p{font-size:0.9rem;color:rgba(255,255,255,0.88);font-weight:500}
 
-.c-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,0.9);border:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#1a1833;font-size:1rem;box-shadow:0 6px 16px rgba(0,0,0,0.2);transition:all 0.2s}
-.c-btn:hover{background:#fff;color:#ff2d5f;transform:translateY(-50%) scale(1.08)}
-.c-prev{left:16px}
-.c-next{right:16px}
+.c-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,0.92);border:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:0.95rem;box-shadow:0 6px 16px rgba(0,0,0,0.22);transition:all 0.2s}
+.c-btn:hover{background:#fff;color:var(--pink);transform:translateY(-50%) scale(1.08)}
+.c-prev{left:14px}
+.c-next{right:14px}
 
-/* Modal */
-.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(25,23,48,0.55);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.c-dots{position:absolute;bottom:14px;left:1.85rem;z-index:10;display:flex;gap:6px}
+.c-dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,0.4);border:0;cursor:pointer;transition:all 0.25s}
+.c-dot.active{width:24px;background:#fff}
+
+/* Modal de Acceso */
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(17,15,36,0.62);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
-.card{position:relative;width:min(100%,28rem);background:#fff;border-radius:30px;padding:2.2rem;box-shadow:0 30px 80px rgba(40,30,100,0.35);transform:translateY(14px) scale(.98);transition:transform .25s}
+.card{position:relative;width:min(100%,28rem);background:#fff;border-radius:28px;padding:2.1rem;box-shadow:0 30px 80px rgba(26,24,51,0.35);transform:translateY(14px) scale(.98);transition:transform .25s}
 .ov.on .card{transform:none}
-.x{position:absolute;right:18px;top:18px;border:0;background:#eae8fc;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:#1a1833}
-.modal-brand{display:flex;gap:1rem;align-items:center;margin-bottom:1.6rem}
-.modal-logo-box{width:48px;height:48px;background:#fff;border-radius:14px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(37,139,246,0.2);padding:6px;border:1px solid #e2e0fa}
-.modal-brand b{display:block;font-size:1.15rem;color:#1a1833}.modal-brand small{font-size:0.8rem;color:#6b6794}
+.x{position:absolute;right:18px;top:18px;border:0;background:#eae8fc;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--ink);display:grid;place-items:center;transition:background 0.2s}
+.x:hover{background:#dcd8fa}
+.modal-brand{display:flex;gap:0.9rem;align-items:center;margin-bottom:1.5rem}
+.modal-logo-box{width:46px;height:46px;background:#fff;border-radius:14px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(37,139,246,0.2);padding:6px;border:1px solid #e2e0fa}
+.modal-brand b{display:block;font-size:1.12rem;color:var(--ink)}.modal-brand small{font-size:0.8rem;color:#6b6794}
 .stp{display:none;text-align:center}.stp.on{display:block}
-.stp h2{font-size:1.6rem;font-weight:800;margin:.6rem 0 .4rem;color:#1a1833}.stp p{font-size:.92rem;color:#5d5b7a;line-height:1.5}
-.ico{width:60px;height:60px;margin:0 auto;border-radius:18px;background:#e8edff;color:#258bf6;display:grid;place-items:center}.ico svg{width:30px;height:30px}
-.lbl{display:block;text-align:left;font-weight:700;font-size:.9rem;margin:1.1rem 0 .4rem;color:#1a1833}
-.card select,.card input{width:100%;padding:0.95rem 1.1rem;border:2px solid #e3e1f7;border-radius:14px;font:inherit;background:#faf9ff;color:#1a1833}
-.card select:focus,.card input:focus{outline:0;border-color:var(--blue)}
-.card input.bad{border-color:#ff2d5f}
-.err{color:#ff2d5f;font-size:.85rem;text-align:left;min-height:1.4rem;margin-top:.4rem;font-weight:600}
-.go{width:100%;margin-top:.8rem;padding:1rem;border:0;border-radius:14px;background:#258bf6;color:#fff;font:700 1rem 'Outfit',sans-serif;cursor:pointer;transition:background 0.2s}
-.go:hover{background:#1b75d0}
-.spin{width:46px;height:46px;margin:1.4rem auto;border:4px solid #c9c7f5;border-top-color:#ff2d5f;border-radius:50%;animation:sp 1s linear infinite}
+.stp h2{font-size:1.55rem;font-weight:800;margin:.6rem 0 .4rem;color:var(--ink)}.stp p{font-size:.9rem;color:#5d5b7a;line-height:1.5}
+.ico{width:58px;height:58px;margin:0 auto;border-radius:18px;background:#e8edff;color:var(--blue);display:grid;place-items:center}.ico svg{width:28px;height:28px}
+.lbl{display:block;text-align:left;font-weight:700;font-size:.88rem;margin:1.05rem 0 .4rem;color:var(--ink)}
+.card select,.card input{width:100%;padding:0.9rem 1.05rem;border:2px solid #e3e1f7;border-radius:14px;font:inherit;background:#faf9ff;color:var(--ink);transition:border-color 0.2s}
+.card select:focus,.card input:focus{outline:0;border-color:var(--blue);background:#fff}
+.card input.bad{border-color:var(--pink)}
+.err{color:var(--pink);font-size:.84rem;text-align:left;min-height:1.35rem;margin-top:.45rem;font-weight:600}
+.go{width:100%;margin-top:.75rem;padding:0.98rem;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 1rem 'Outfit',sans-serif;cursor:pointer;transition:background 0.2s, transform 0.15s;box-shadow:0 10px 24px rgba(37,139,246,0.28)}
+.go:hover{background:#1b75d0;transform:translateY(-1px)}
+.spin{width:46px;height:46px;margin:1.4rem auto;border:4px solid #c9c7f5;border-top-color:var(--pink);border-radius:50%;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
+/* Animación de entrada suave en vistas */
+.fade-in{animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Toast flotante */
+.toast-item{animation:toastIn .25s ease-out}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+
 @media(max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:3rem}
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem;padding-top:1.75rem}
   .carousel-card{height:380px}
+}
+@media(max-width:540px){
+  .top-nav{padding:1.25rem 5vw 0}
+  .gbtn-large{padding:0.95rem 1.2rem;gap:0.95rem}
+  .gt-box{width:42px;height:42px}
 }
 </style>
 </head>
 <body>
+
+  <!-- CONTENEDOR DE NOTIFICACIONES FLOTANTES (TOASTS) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
   <!-- ================= VISTA: LANDING PAGE ================= -->
   <div id="landingView">
@@ -147,11 +201,15 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
     <main class="hero-grid">
       <!-- Columna Izquierda: Textos Grandes -->
       <section class="hero-left">
+        <div class="hero-pill">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Portal Estudiantil Unificado</span>
+        </div>
         <h1 class="greeting-title">
           ¡Hola!
           <span class="hl-brand">Somos MindClass</span>
         </h1>
-        <p class="hero-desc">Tu espacio interactivo para aprender, repasar y organizarte a tu ritmo con clases, flashcards y colaboración escolar.</p>
+        <p class="hero-desc">Tu espacio interactivo para aprender, repasar y organizarte a tu ritmo con tareas por curso, Pomodoro, flashcards y colaboración por salón.</p>
         
         <button class="gbtn-large" id="goG" type="button">
           <span class="gt-box"><i>G</i></span>
@@ -166,6 +224,13 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           <i class="fa-regular fa-envelope text-accentBlue"></i>
           <span>Usa tu correo institucional <b>@colegiomilagrosdedios.edu.pe</b></span>
         </p>
+
+        <div class="hero-features">
+          <span class="feat-chip"><i class="fa-solid fa-list-check text-accentBlue"></i> Tareas y Fechas</span>
+          <span class="feat-chip"><i class="fa-solid fa-stopwatch text-pinkAccent"></i> Enfoque Pomodoro</span>
+          <span class="feat-chip"><i class="fa-solid fa-layer-group text-amber-500"></i> Flashcards & Apuntes</span>
+          <span class="feat-chip"><i class="fa-solid fa-comments text-emerald-600"></i> Chat por Salón</span>
+        </div>
       </section>
 
       <!-- Columna Derecha: Carrusel con Imágenes Reales -->
@@ -198,7 +263,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
               <div class="bottom-info">
                 <span class="category-pill">TÉCNICAS DE ENFOQUE</span>
                 <h3>Gestiona tu tiempo de estudio</h3>
-                <p>Temporizador Pomodoro y lista interactiva de tareas</p>
+                <p>Temporizador Pomodoro y lista interactiva de tareas por curso</p>
               </div>
             </div>
           </div>
@@ -214,13 +279,18 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
               <div class="bottom-info">
                 <span class="category-pill">FLASHCARDS & CHAT</span>
                 <h3>Repasa y resuelve tus dudas</h3>
-                <p>Tarjetas rápidas y canal exclusivo por salón</p>
+                <p>Tarjetas rápidas, apuntes compartidos y canal exclusivo por salón</p>
               </div>
             </div>
           </div>
 
-          <button class="c-btn c-prev" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
-          <button class="c-btn c-next" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" class="c-btn c-prev" id="prevSlide" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="c-btn c-next" id="nextSlide" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="c-dots" id="carouselDots">
+            <button type="button" class="c-dot active" data-slide="0" aria-label="Diapositiva 1"></button>
+            <button type="button" class="c-dot" data-slide="1" aria-label="Diapositiva 2"></button>
+            <button type="button" class="c-dot" data-slide="2" aria-label="Diapositiva 3"></button>
+          </div>
         </div>
       </section>
     </main>
@@ -239,7 +309,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         </div>
         <div class="stp" id="s-load">
           <h2>Conectando con Google…</h2>
-          <p>Accediendo con tu cuenta institucional.</p>
+          <p>Verificando tu cuenta institucional.</p>
           <div class="spin"></div>
         </div>
         <form class="stp" id="s-aula" novalidate>
@@ -247,7 +317,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
           </div>
           <h2>Configura tu Aula</h2>
-          <p>Selecciona tu grado e ingresa el código de acceso.</p>
+          <p>Selecciona tu grado e ingresa el código de acceso de tu salón.</p>
           <label class="lbl" for="gr">Grado Académico</label>
           <select id="gr" required>
             <option value="" disabled selected>Selecciona tu grado…</option>
@@ -269,257 +339,323 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
   <!-- ================= VISTA: APLICACIÓN INTERNA / DASHBOARD ================= -->
   <div id="appDashboard" class="hidden min-h-screen bg-darkBg text-slate-100 flex flex-col">
     <!-- Barra Superior -->
-    <header class="bg-sidebarBg border-b border-borderBg px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+    <header class="bg-sidebarBg/95 backdrop-blur-md border-b border-borderBg px-4 md:px-6 py-3 flex items-center justify-between sticky top-0 z-40">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-accentBlue rounded-xl flex items-center justify-center text-white font-black text-lg p-2">
+        <div class="w-10 h-10 bg-gradient-to-br from-accentBlue to-blue-600 rounded-xl flex items-center justify-center text-white font-black text-lg p-2 shadow-lg shadow-accentBlue/25">
           <svg viewBox="0 0 100 100" class="w-full h-full">
             <path d="M 22 72 C 22 72 26 48 38 42 C 50 36 50 54 50 54 C 50 54 50 36 62 42 C 74 48 78 72 78 72 C 78 72 70 76 50 76 C 30 76 22 72 22 72 Z" fill="#ffffff"/>
           </svg>
         </div>
         <div>
-          <h2 class="font-bold text-white text-sm">MindClass</h2>
-          <p class="text-[10px] text-slate-400">Portal Estudiantil • Milagros de Dios</p>
+          <div class="flex items-center gap-2">
+            <h2 class="font-extrabold text-white text-sm tracking-tight">MindClass</h2>
+            <span class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-accentBlue/15 text-accentBlue border border-accentBlue/30">Portal Escolar</span>
+          </div>
+          <p class="text-[11px] text-slate-400">I.E.P. Milagros de Dios</p>
         </div>
       </div>
-      <div class="flex items-center gap-4">
-        <div class="flex items-center gap-3 bg-darkBg border border-borderBg px-3 py-1.5 rounded-xl">
-          <div id="userAvatar" class="w-7 h-7 bg-accentBlue/20 text-accentBlue rounded-full flex items-center justify-center font-bold text-xs">U</div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 bg-darkBg border border-borderBg px-3 py-1.5 rounded-xl">
+          <div id="userAvatar" class="w-7 h-7 bg-accentBlue/20 text-accentBlue rounded-full flex items-center justify-center font-bold text-xs overflow-hidden">U</div>
           <div class="text-left hidden sm:block">
             <p id="sidebarUserName" class="text-xs font-bold text-white leading-tight">Estudiante</p>
             <p id="sidebarUserGrade" class="text-[10px] text-slate-400 leading-tight">Grado</p>
           </div>
         </div>
-        <button onclick="logout()" class="text-slate-400 hover:text-red-400 p-2 text-xs transition-colors" title="Cerrar sesión">
-          <i class="fa-solid fa-right-from-bracket text-base"></i>
+        <button type="button" onclick="logout()" class="bg-darkBg hover:bg-pinkAccent/15 border border-borderBg hover:border-pinkAccent/40 text-slate-300 hover:text-pinkAccent px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2" title="Cerrar sesión">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="hidden md:inline">Salir</span>
         </button>
       </div>
     </header>
 
     <div class="flex-1 flex flex-col md:flex-row">
       <!-- Navegación Lateral -->
-      <aside class="w-full md:w-64 bg-sidebarBg border-r border-borderBg p-4 flex md:flex-col justify-between gap-4">
-        <nav class="flex md:flex-col gap-1 w-full overflow-x-auto">
-          <button onclick="navigate('dashboard')" id="nav-dashboard" class="nav-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs text-white bg-accentBlue flex items-center gap-3 transition-colors shadow-md">
-            <i class="fa-solid fa-house w-4"></i><span>Inicio & Tareas</span>
-          </button>
-          <button onclick="navigate('aprende')" id="nav-aprende" class="nav-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-colors">
-            <i class="fa-solid fa-graduation-cap w-4"></i><span>Aprende Junto</span>
-          </button>
-          <button onclick="navigate('chat-salon')" id="nav-chat-salon" class="nav-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-colors">
-            <i class="fa-solid fa-comments w-4"></i><span>Chat de Salón</span>
-          </button>
-          <button onclick="navigate('voz-escolar')" id="nav-voz-escolar" class="nav-btn w-full text-left px-4 py-3 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-colors">
-            <i class="fa-solid fa-bullhorn w-4"></i><span>VozEscolar</span>
-          </button>
-        </nav>
-        <div class="hidden md:block bg-darkBg/60 border border-borderBg p-3 rounded-xl text-center space-y-1">
-          <p class="text-[10px] text-slate-400 font-medium">Soporte Académico</p>
-          <p class="text-[11px] font-bold text-accentBlue">I.E.P. Milagros de Dios</p>
+      <aside class="w-full md:w-64 bg-sidebarBg border-b md:border-b-0 md:border-r border-borderBg p-3 md:p-4 flex md:flex-col justify-between gap-4">
+        <div class="w-full space-y-2">
+          <p class="hidden md:block px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Menú Principal</p>
+          <nav class="flex md:flex-col gap-1.5 w-full overflow-x-auto custom-scrollbar pb-1 md:pb-0">
+            <button type="button" onclick="navigate('dashboard')" id="nav-dashboard" class="nav-btn shrink-0 md:w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-xs text-white bg-accentBlue flex items-center gap-3 transition-all shadow-md shadow-accentBlue/20">
+              <i class="fa-solid fa-house w-4 text-center"></i><span>Inicio & Tareas</span>
+            </button>
+            <button type="button" onclick="navigate('aprende')" id="nav-aprende" class="nav-btn shrink-0 md:w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-all">
+              <i class="fa-solid fa-graduation-cap w-4 text-center"></i><span>Aprende Junto</span>
+            </button>
+            <button type="button" onclick="navigate('chat-salon')" id="nav-chat-salon" class="nav-btn shrink-0 md:w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-all">
+              <i class="fa-solid fa-comments w-4 text-center"></i><span>Chat de Salón</span>
+            </button>
+            <button type="button" onclick="navigate('voz-escolar')" id="nav-voz-escolar" class="nav-btn shrink-0 md:w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white hover:bg-cardBg flex items-center gap-3 transition-all">
+              <i class="fa-solid fa-bullhorn w-4 text-center"></i><span>VozEscolar</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="hidden md:block bg-darkBg/80 border border-borderBg p-3.5 rounded-2xl space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Estado</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea
+            </span>
+          </div>
+          <p class="text-xs font-bold text-white">I.E.P. Milagros de Dios</p>
+          <p class="text-[11px] text-slate-400 leading-snug">Organiza tus cursos, repasa y participa con tu salón.</p>
         </div>
       </aside>
 
       <!-- Contenido Principal -->
-      <main class="flex-1 p-4 md:p-8 overflow-y-auto custom-scrollbar">
-        
-        <!-- SECTION: DASHBOARD -->
-        <section id="sec-dashboard" class="content-sec space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Gestor de Tareas -->
-            <div class="lg:col-span-2 bg-cardBg border border-borderBg rounded-2xl p-5 space-y-4 shadow-xl">
-              <div class="flex items-center justify-between">
+      <main class="flex-1 p-4 md:p-7 overflow-y-auto custom-scrollbar">
+        <div class="max-w-6xl mx-auto">
+
+          <!-- Encabezado de Bienvenida en Dashboard -->
+          <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-cardBg to-sidebarBg border border-borderBg rounded-2xl p-4 md:p-5">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-accentBlue">Espacio de Estudio</p>
+              <h1 id="welcomeBannerTitle" class="text-lg md:text-xl font-extrabold text-white mt-0.5">¡Bienvenido a tu panel escolar!</h1>
+              <p class="text-xs text-slate-400 mt-0.5">Gestiona tus pendientes, mantén tu enfoque y colabora con tu promoción.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <span id="currentDateBadge" class="bg-darkBg border border-borderBg text-slate-300 text-xs font-semibold px-3 py-1.5 rounded-xl"></span>
+            </div>
+          </div>
+          
+          <!-- SECTION: DASHBOARD -->
+          <section id="sec-dashboard" class="content-sec fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Gestor de Tareas -->
+              <div class="lg:col-span-2 bg-cardBg border border-borderBg rounded-2xl p-5 md:p-6 space-y-4 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-white text-base">Mis Tareas y Fechas Límite</h3>
+                    <p class="text-xs text-slate-400">Registra tus actividades por curso y marca las que vayas completando.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="taskCounter" class="text-xs bg-accentBlue/20 text-accentBlue border border-accentBlue/30 px-3 py-1 rounded-xl font-bold">0 tareas</span>
+                  </div>
+                </div>
+                
+                <form onsubmit="handleCreateTask(event)" class="bg-darkBg/60 border border-borderBg/80 p-3 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                  <input type="text" id="taskTitle" placeholder="Título de la tarea..." required class="sm:col-span-5 bg-darkBg border border-borderBg rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accentBlue">
+                  <!-- Select de los 9 Cursos Oficiales + Otro -->
+                  <select id="taskSubject" class="sm:col-span-4 bg-darkBg border border-borderBg rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
+                    <option value="Comunicación">Comunicación</option>
+                    <option value="Matemática">Matemática</option>
+                    <option value="CyT(Ciencia y Tecnología)">CyT (Ciencia y Tecnología)</option>
+                    <option value="DPCC (Desarrollo Personal Ciudadanía y Cívica)">DPCC</option>
+                    <option value="Educ.Financiera">Educ. Financiera</option>
+                    <option value="Educ.Física">Educ. Física</option>
+                    <option value="Inglés">Inglés</option>
+                    <option value="Tutoría">Tutoría</option>
+                    <option value="Arte y Cultura">Arte y Cultura</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                  <div class="sm:col-span-3 flex gap-2">
+                    <input type="date" id="taskDate" required class="min-w-0 flex-1 bg-darkBg border border-borderBg rounded-xl px-2.5 py-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
+                    <button type="submit" class="bg-accentBlue hover:bg-blue-500 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors shrink-0 shadow-md shadow-accentBlue/20" title="Agregar tarea">
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Filtro rápido de tareas -->
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="setTaskFilter('all')" id="filter-all" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-accentBlue text-white transition-colors">Todas</button>
+                    <button type="button" onclick="setTaskFilter('pending')" id="filter-pending" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-darkBg text-slate-400 hover:text-white transition-colors">Pendientes</button>
+                    <button type="button" onclick="setTaskFilter('done')" id="filter-done" class="task-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-darkBg text-slate-400 hover:text-white transition-colors">Completadas</button>
+                  </div>
+                  <button type="button" onclick="clearCompletedTasks()" id="clearDoneBtn" class="hidden text-[11px] text-slate-400 hover:text-pinkAccent font-semibold transition-colors">
+                    Limpiar completadas
+                  </button>
+                </div>
+
+                <div id="tasksListContainer" class="space-y-2.5 max-h-[340px] overflow-y-auto custom-scrollbar pr-1">
+                  <p class="text-xs text-slate-500 text-center py-8">No tienes tareas pendientes agregadas.</p>
+                </div>
+              </div>
+
+              <!-- Temporizador Pomodoro -->
+              <div class="bg-cardBg border border-borderBg rounded-2xl p-5 md:p-6 flex flex-col items-center justify-between shadow-xl text-center">
+                <div class="w-full">
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pinkAccent/15 text-pinkAccent text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                    Método Pomodoro
+                  </div>
+                  <h3 class="font-bold text-white text-base">Temporizador de Enfoque</h3>
+                  <p id="timerStatusLabel" class="text-[10px] text-slate-400 uppercase tracking-widest font-bold mt-1">Listo para iniciar</p>
+                </div>
+                
+                <div class="relative w-44 h-44 flex items-center justify-center my-5">
+                  <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" stroke="#2e2b52" stroke-width="6" fill="none"></circle>
+                    <circle id="timerProgressCircle" cx="50" cy="50" r="42" stroke="#258bf6" stroke-width="6" fill="none" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-1000"></circle>
+                  </svg>
+                  <div class="absolute flex flex-col items-center">
+                    <span id="timerDisplay" class="text-3xl font-black text-white tracking-wider">25:00</span>
+                    <span id="timerModeSub" class="text-[10px] text-slate-400 font-semibold mt-0.5">Sesión de estudio</span>
+                  </div>
+                </div>
+
+                <!-- Selector de modo rápido -->
+                <div class="flex gap-1.5 bg-darkBg p-1 rounded-xl border border-borderBg w-full mb-3">
+                  <button type="button" onclick="setPomodoroMode(25, 'Sesión de estudio')" id="mode-25" class="pomo-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-accentBlue text-white transition-colors">25m Estudio</button>
+                  <button type="button" onclick="setPomodoroMode(5, 'Descanso corto')" id="mode-5" class="pomo-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition-colors">5m Pausa</button>
+                </div>
+
+                <div class="flex gap-2 w-full">
+                  <button type="button" onclick="startTimer()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md shadow-emerald-600/20">Iniciar</button>
+                  <button type="button" onclick="pauseTimer()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white py-2.5 rounded-xl text-xs font-bold transition-colors">Pausar</button>
+                  <button type="button" onclick="resetTimer()" class="bg-darkBg hover:bg-borderBg border border-borderBg text-slate-300 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors" title="Reiniciar"><i class="fa-solid fa-rotate-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION: APRENDE JUNTO -->
+          <section id="sec-aprende" class="content-sec fade-in hidden space-y-5">
+            <div class="bg-cardBg border border-borderBg rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-accentBlue/15 border border-accentBlue/30 text-accentBlue text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                  <i class="fa-solid fa-users"></i> Colaborativo
+                </div>
+                <h3 class="font-bold text-white text-base">Aprende Junto - Banco Escolar</h3>
+                <p class="text-xs text-slate-400">Consulta dudas, repasa con flashcards interactivas o comparte apuntes con todo el colegio.</p>
+              </div>
+              <button type="button" onclick="openPublishModal()" class="bg-accentBlue hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-lg shadow-accentBlue/25 flex items-center gap-2 self-start md:self-center">
+                <i class="fa-solid fa-plus"></i><span id="publishBtnText">Publicar Duda</span>
+              </button>
+            </div>
+
+            <!-- Pestañas de Aprendizaje -->
+            <div class="flex bg-cardBg/60 border border-borderBg p-1.5 rounded-2xl gap-1.5 overflow-x-auto">
+              <button type="button" onclick="switchAprendeTab('dudas')" id="tab-dudas" class="aprende-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-accentBlue text-white transition-all shrink-0">Dudas & Explicaciones</button>
+              <button type="button" onclick="switchAprendeTab('flashcards')" id="tab-flashcards" class="aprende-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all shrink-0">Flashcards Rápidas</button>
+              <button type="button" onclick="switchAprendeTab('apuntes')" id="tab-apuntes" class="aprende-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all shrink-0">Apuntes Compartidos</button>
+            </div>
+
+            <!-- Contenido de Dudas -->
+            <div id="sub-dudas" class="aprende-sub-sec space-y-4">
+              <div id="qFeedContainer" class="space-y-3">
+                <p class="text-xs text-slate-500 text-center py-8">Cargando publicaciones...</p>
+              </div>
+            </div>
+
+            <!-- Contenido de Flashcards -->
+            <div id="sub-flashcards" class="aprende-sub-sec space-y-4 hidden">
+              <div class="flex flex-wrap justify-between items-center gap-2 bg-cardBg border border-borderBg p-4 rounded-2xl">
                 <div>
-                  <h3 class="font-bold text-white text-sm">Mis Tareas y Fechas Límite</h3>
-                  <p class="text-xs text-slate-400">Organiza tus asignaciones y entregas pendientes.</p>
+                  <h4 class="font-bold text-white text-xs">Tarjetas de Memoria Rápida (Flashcards)</h4>
+                  <p class="text-[11px] text-slate-400">Haz clic en cualquier tarjeta para voltearla y comprobar la respuesta.</p>
                 </div>
-                <span id="taskCounter" class="text-xs bg-accentBlue/20 text-accentBlue px-2.5 py-1 rounded-lg font-bold">0 tareas</span>
+                <span class="text-[10px] bg-amber-500/20 text-amber-300 px-3 py-1 rounded-lg font-bold border border-amber-500/30">Repaso Activo</span>
               </div>
-              
-              <form onsubmit="handleCreateTask(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input type="text" id="taskTitle" placeholder="Título de la tarea..." required class="bg-darkBg border border-borderBg rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-accentBlue">
-                <!-- Select de los 9 Cursos Oficiales + Otro -->
-                <select id="taskSubject" class="bg-darkBg border border-borderBg rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-accentBlue">
-                  <option value="Comunicación">Comunicación</option>
-                  <option value="Matemática">Matemática</option>
-                  <option value="CyT(Ciencia y Tecnología)">CyT(Ciencia y Tecnología)</option>
-                  <option value="DPCC (Desarrollo Personal Ciudadanía y Cívica)">DPCC (Desarrollo Personal Ciudadanía y Cívica)</option>
-                  <option value="Educ.Financiera">Educ.Financiera</option>
-                  <option value="Educ.Física">Educ.Física</option>
-                  <option value="Inglés">Inglés</option>
-                  <option value="Tutoría">Tutoría</option>
-                  <option value="Arte y Cultura">Arte y Cultura</option>
-                  <option value="Otro">Otro</option>
-                </select>
-                <div class="flex gap-2">
-                  <input type="date" id="taskDate" required class="bg-darkBg border border-borderBg rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-accentBlue flex-1">
-                  <button type="submit" class="bg-accentBlue hover:bg-accentBlue/80 text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors">Agregar</button>
+              <div id="flashcardsFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Contenido de Apuntes -->
+            <div id="sub-apuntes" class="aprende-sub-sec space-y-4 hidden">
+              <div id="apuntesFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </section>
+
+          <!-- SECTION: CHAT DE SALÓN -->
+          <section id="sec-chat-salon" class="content-sec fade-in hidden space-y-4">
+            <div class="bg-cardBg border border-borderBg rounded-2xl p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xl">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider mb-1">
+                  Canal Exclusivo de Aula
                 </div>
+                <h3 class="font-bold text-white text-base flex items-center gap-2">
+                  <i class="fa-solid fa-comments text-emerald-400"></i> Chat de Salón - <span id="chatRoomTitle" class="text-accentBlue">Tu Grado</span>
+                </h3>
+                <p class="text-xs text-slate-400">Coordina trabajos, resuelve dudas y conversa en tiempo real con tu grado.</p>
+              </div>
+              <div class="bg-darkBg border border-borderBg px-3.5 py-2 rounded-xl text-xs text-slate-300 flex items-center gap-2 self-start md:self-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Conectado en vivo</span>
+              </div>
+            </div>
+
+            <div class="bg-cardBg border border-borderBg rounded-2xl flex flex-col h-[500px] overflow-hidden shadow-xl">
+              <div id="chatMessagesContainer" class="flex-1 p-4 md:p-5 overflow-y-auto custom-scrollbar space-y-3.5 bg-darkBg/50">
+                <p class="text-xs text-slate-500 text-center py-8">Cargando conversación del salón...</p>
+              </div>
+              <form onsubmit="handleSendChatMessage(event)" class="p-3 bg-sidebarBg border-t border-borderBg flex gap-2 items-center">
+                <input type="text" id="chatInputMessage" placeholder="Escribe un mensaje para tu salón..." required autocomplete="off" class="flex-1 bg-darkBg border border-borderBg rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accentBlue">
+                <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center gap-2 shadow-md shadow-emerald-600/20">
+                  <span>Enviar</span>
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
               </form>
-
-              <div id="tasksListContainer" class="space-y-2 pt-2 max-h-[300px] overflow-y-auto custom-scrollbar">
-                <p class="text-xs text-slate-500 text-center py-6">No tienes tareas pendientes agregadas.</p>
-              </div>
             </div>
+          </section>
 
-            <!-- Temporizador Pomodoro -->
-            <div class="bg-cardBg border border-borderBg rounded-2xl p-5 flex flex-col items-center justify-between shadow-xl text-center">
-              <div>
-                <h3 class="font-bold text-white text-sm">Temporizador de Enfoque</h3>
-                <p id="timerStatusLabel" class="text-[9px] text-slate-400 uppercase tracking-widest font-bold mt-0.5">Listo para iniciar</p>
-              </div>
-              
-              <div class="relative w-40 h-40 flex items-center justify-center my-4">
-                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="42" stroke="#2f2c52" stroke-width="6" fill="none"></circle>
-                  <circle id="timerProgressCircle" cx="50" cy="50" r="42" stroke="#258bf6" stroke-width="6" fill="none" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-1000"></circle>
-                </svg>
-                <div class="absolute flex flex-col items-center">
-                  <span id="timerDisplay" class="text-2xl font-black text-white tracking-wider">25:00</span>
-                  <span class="text-[10px] text-slate-400 font-medium">Pomodoro</span>
+          <!-- SECTION: VOZ ESCOLAR -->
+          <section id="sec-voz-escolar" class="content-sec fade-in hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Formulario de Nueva Propuesta -->
+              <div class="lg:col-span-5 bg-cardBg border border-borderBg rounded-2xl p-5 space-y-4 shadow-xl h-fit">
+                <div class="flex items-center gap-3 border-b border-borderBg pb-3.5">
+                  <div class="w-10 h-10 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center font-bold text-lg shrink-0">
+                    <i class="fa-solid fa-check-to-slot"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white text-sm">Nueva Propuesta</h3>
+                    <p class="text-xs text-slate-400">Comparte ideas para mejorar nuestro colegio.</p>
+                  </div>
                 </div>
+
+                <form onsubmit="handleVozEscolarSubmit(event)" class="space-y-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Título de tu propuesta</label>
+                    <input type="text" id="vozTitle" placeholder="Ej. Campeonatos deportivos interaulas" required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Descripción detallada</label>
+                    <textarea id="vozDesc" rows="4" placeholder="Explica en qué consiste tu idea y cómo beneficia a los estudiantes..." required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 resize-none"></textarea>
+                  </div>
+                  <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-colors shadow-md shadow-purple-600/25">
+                    Publicar Propuesta
+                  </button>
+                </form>
               </div>
 
-              <div class="flex gap-2 w-full">
-                <button onclick="startTimer()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-xl text-xs font-bold transition-colors">Iniciar</button>
-                <button onclick="pauseTimer()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white py-2 rounded-xl text-xs font-bold transition-colors">Pausar</button>
-                <button onclick="resetTimer()" class="bg-darkBg hover:bg-borderBg text-slate-300 px-3 py-2 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-rotate-right"></i></button>
+              <!-- Lista de Propuestas y Votaciones -->
+              <div class="lg:col-span-7 bg-cardBg border border-borderBg rounded-2xl p-5 space-y-4 shadow-xl">
+                <div class="flex items-center justify-between border-b border-borderBg pb-3.5">
+                  <div>
+                    <h3 class="font-bold text-white text-sm">VozEscolar - Votación en Vivo</h3>
+                    <p class="text-xs text-slate-400">Apoya las iniciativas de tus compañeros (1 voto por cuenta).</p>
+                  </div>
+                  <span id="vozCountBadge" class="text-[11px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2.5 py-1 rounded-lg font-bold">0 propuestas</span>
+                </div>
+                <div id="vozFeedContainer" class="space-y-3 max-h-[460px] overflow-y-auto custom-scrollbar pr-1"></div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- SECTION: APRENDE JUNTO -->
-        <section id="sec-aprende" class="content-sec hidden space-y-6">
-          <div class="bg-cardBg border border-borderBg rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-accentBlue/10 border border-accentBlue/30 text-accentBlue text-[10px] font-bold uppercase tracking-wider mb-1">
-                Colaborativo
-              </div>
-              <h3 class="font-bold text-white text-base">Aprende Junto - Banco Escolar</h3>
-              <p class="text-xs text-slate-400">Consulta dudas, repasa con tarjetas o comparte tus apuntes con todo el colegio.</p>
-            </div>
-            <button onclick="openPublishModal()" class="bg-accentBlue hover:bg-accentBlue/80 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-lg shadow-accentBlue/20 flex items-center gap-2">
-              <i class="fa-solid fa-plus"></i><span id="publishBtnText">Publicar Duda</span>
-            </button>
-          </div>
-
-          <!-- Pestañas de Aprendizaje -->
-          <div class="flex border-b border-borderBg gap-2">
-            <button onclick="switchAprendeTab('dudas')" id="tab-dudas" class="aprende-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-accentBlue text-white transition-colors">Dudas & Explicaciones</button>
-            <button onclick="switchAprendeTab('flashcards')" id="tab-flashcards" class="aprende-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">Flashcards Rápidas</button>
-            <button onclick="switchAprendeTab('apuntes')" id="tab-apuntes" class="aprende-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">Apuntes Compartidos</button>
-          </div>
-
-          <!-- Contenido de Dudas -->
-          <div id="sub-dudas" class="aprende-sub-sec space-y-4">
-            <div id="qFeedContainer" class="space-y-3">
-              <p class="text-xs text-slate-500 text-center py-8">Cargando publicaciones...</p>
-            </div>
-          </div>
-
-          <!-- Contenido de Flashcards -->
-          <div id="sub-flashcards" class="aprende-sub-sec space-y-4 hidden">
-            <div class="flex justify-between items-center bg-cardBg border border-borderBg p-4 rounded-xl">
-              <div>
-                <h4 class="font-bold text-white text-xs">Tarjetas de Memoria Rápida (Flashcards)</h4>
-                <p class="text-[11px] text-slate-400">Haz clic en cualquier tarjeta para voltearla y ver la respuesta correcta.</p>
-              </div>
-              <span class="text-[10px] bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded font-bold border border-amber-500/30">Repaso Activo</span>
-            </div>
-            <div id="flashcardsFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-
-          <!-- Contenido de Apuntes -->
-          <div id="sub-apuntes" class="aprende-sub-sec space-y-4 hidden">
-            <div id="apuntesFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-          </div>
-        </section>
-
-        <!-- SECTION: CHAT DE SALÓN -->
-        <section id="sec-chat-salon" class="content-sec hidden space-y-4">
-          <div class="bg-cardBg border border-borderBg rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider mb-1">
-                CANAL DE AULA
-              </div>
-              <h3 class="font-bold text-white text-base flex items-center gap-2">
-                <i class="fa-solid fa-comments text-emerald-400"></i> Chat de Salón - <span id="chatRoomTitle" class="text-accentBlue">Tu Grado</span>
-              </h3>
-              <p class="text-xs text-slate-400">Mensajes en tiempo real exclusivos para los estudiantes de tu grado.</p>
-            </div>
-            <div class="bg-darkBg border border-borderBg px-3 py-1.5 rounded-xl text-xs text-slate-300 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Conectado en vivo</span>
-            </div>
-          </div>
-
-          <div class="bg-cardBg border border-borderBg rounded-2xl flex flex-col h-[520px] overflow-hidden shadow-xl">
-            <div id="chatMessagesContainer" class="flex-1 p-4 overflow-y-auto custom-scrollbar space-y-3 bg-darkBg/50">
-              <p class="text-xs text-slate-500 text-center py-8">Cargando conversación del salón...</p>
-            </div>
-            <form onsubmit="handleSendChatMessage(event)" class="p-3 bg-sidebarBg border-t border-borderBg flex gap-2 items-center">
-              <input type="text" id="chatInputMessage" placeholder="Escribe un mensaje para tu salón..." required autocomplete="off" class="flex-1 bg-darkBg border border-borderBg rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
-              <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl font-semibold text-xs transition-colors flex items-center gap-2 shadow-md">
-                <span>Enviar</span>
-                <i class="fa-solid fa-paper-plane text-xs"></i>
-              </button>
-            </form>
-          </div>
-        </section>
-
-        <!-- SECTION: VOZ ESCOLAR -->
-        <section id="sec-voz-escolar" class="content-sec hidden space-y-6">
-          <div class="bg-cardBg border border-borderBg rounded-2xl p-5 space-y-4">
-            <div class="flex items-center gap-3 border-b border-borderBg pb-3">
-              <div class="w-10 h-10 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center font-bold text-lg">
-                <i class="fa-solid fa-check-to-slot"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-white text-sm">VozEscolar - Buzón, Propuestas y Votación</h3>
-                <p class="text-xs text-slate-400">Comparte tus sugerencias y apoya las propuestas de tus compañeros votando (1 voto estricto por cuenta).</p>
-              </div>
-            </div>
-
-            <form onsubmit="handleVozEscolarSubmit(event)" class="space-y-3 max-w-xl">
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Título de tu propuesta o sugerencia</label>
-                <input type="text" id="vozTitle" placeholder="Ej. Propuesta para campeonatos deportivos" required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-purple-500">
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1">Descripción detallada</label>
-                <textarea id="vozDesc" rows="3" placeholder="Explica en qué consiste tu idea..." required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-purple-500 resize-none"></textarea>
-              </div>
-              <button type="submit" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-5 py-2 rounded-xl text-xs transition-colors shadow-md shadow-purple-600/20">
-                Publicar Propuesta
-              </button>
-            </form>
-
-            <div class="pt-4 space-y-3">
-              <h4 class="font-bold text-white text-xs">Propuestas activas y Votación en vivo</h4>
-              <div id="vozFeedContainer" class="space-y-3"></div>
-            </div>
-          </div>
-        </section>
-
+        </div>
       </main>
     </div>
   </div>
 
   <!-- Modal Universal de Publicación para Aprende -->
-  <div id="publishModal" class="fixed inset-0 z-50 hidden grid place-items-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-cardBg border border-borderBg rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative">
-      <button onclick="togglePublishModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-white text-base"><i class="fa-solid fa-xmark"></i></button>
+  <div id="publishModal" class="fixed inset-0 z-50 hidden grid place-items-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-cardBg border border-borderBg rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl relative fade-in">
+      <button type="button" onclick="togglePublishModal(false)" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-darkBg hover:bg-borderBg text-slate-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Cerrar modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
       <h3 id="modalTitle" class="font-bold text-white text-base flex items-center gap-2">Publicar Contenido</h3>
-      <form onsubmit="handleUniversalPublish(event)" class="space-y-3">
+      <form onsubmit="handleUniversalPublish(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">Materia o Categoría</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Materia o Categoría</label>
           <!-- Select de los 9 Cursos Oficiales + Otro -->
           <select id="pubSubject" required class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
             <option value="Comunicación">Comunicación</option>
             <option value="Matemática">Matemática</option>
-            <option value="CyT(Ciencia y Tecnología)">CyT(Ciencia y Tecnología)</option>
+            <option value="CyT(Ciencia y Tecnología)">CyT (Ciencia y Tecnología)</option>
             <option value="DPCC (Desarrollo Personal Ciudadanía y Cívica)">DPCC (Desarrollo Personal Ciudadanía y Cívica)</option>
-            <option value="Educ.Financiera">Educ.Financiera</option>
-            <option value="Educ.Física">Educ.Física</option>
+            <option value="Educ.Financiera">Educ. Financiera</option>
+            <option value="Educ.Física">Educ. Física</option>
             <option value="Inglés">Inglés</option>
             <option value="Tutoría">Tutoría</option>
             <option value="Arte y Cultura">Arte y Cultura</option>
@@ -527,16 +663,16 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           </select>
         </div>
         <div>
-          <label id="labelPubTitle" class="block text-xs font-medium text-slate-300 mb-1">Título</label>
-          <input type="text" id="pubTitle" required placeholder="Escribe un título descriptivo..." class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-accentBlue">
+          <label id="labelPubTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título</label>
+          <input type="text" id="pubTitle" required placeholder="Escribe un título descriptivo..." class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accentBlue">
         </div>
         <div>
-          <label id="labelPubContent" class="block text-xs font-medium text-slate-300 mb-1">Contenido / Respuesta</label>
-          <textarea id="pubContent" rows="4" required placeholder="Escribe el detalle..." class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-accentBlue resize-none"></textarea>
+          <label id="labelPubContent" class="block text-xs font-semibold text-slate-300 mb-1">Contenido / Respuesta</label>
+          <textarea id="pubContent" rows="4" required placeholder="Escribe el detalle..." class="w-full bg-darkBg border border-borderBg rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accentBlue resize-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="togglePublishModal(false)" class="bg-darkBg border border-borderBg hover:bg-borderBg text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold">Cancelar</button>
-          <button type="submit" class="bg-accentBlue hover:bg-accentBlue/85 text-white px-5 py-2 rounded-xl text-xs font-bold">Publicar Ahora</button>
+          <button type="button" onclick="togglePublishModal(false)" class="bg-darkBg border border-borderBg hover:bg-borderBg text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold transition-colors">Cancelar</button>
+          <button type="submit" class="bg-accentBlue hover:bg-blue-500 text-white px-5 py-2 rounded-xl text-xs font-bold transition-colors shadow-md shadow-accentBlue/20">Publicar Ahora</button>
         </div>
       </form>
     </div>
@@ -544,18 +680,68 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
 
   <!-- SCRIPT DE NAVEGACIÓN, CARRUSEL Y FIREBASE -->
   <script>
+    // Sistema de Notificaciones Toast (reemplaza alertas bruscas)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const styles = {
+        info: 'bg-cardBg border-accentBlue/50 text-white',
+        success: 'bg-cardBg border-emerald-500/50 text-emerald-200',
+        warning: 'bg-cardBg border-amber-500/50 text-amber-200',
+        error: 'bg-cardBg border-pinkAccent/60 text-rose-200'
+      };
+      const icons = {
+        info: 'fa-circle-info text-accentBlue',
+        success: 'fa-circle-check text-emerald-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        error: 'fa-circle-exclamation text-pinkAccent'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `toast-item pointer-events-auto border rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs font-semibold backdrop-blur-md ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i>
+        <span class="leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // Escapar HTML básico para evitar inyección en mensajes dinámicos
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // Carrusel Automático de la Derecha
     let currentSlide = 0;
     const slides = document.querySelectorAll('.c-slide');
+    const dots = document.querySelectorAll('.c-dot');
 
     function showSlide(index) {
       slides.forEach((slide) => slide.classList.remove('active'));
+      dots.forEach((dot) => dot.classList.remove('active'));
       currentSlide = (index + slides.length) % slides.length;
       slides[currentSlide].classList.add('active');
+      if (dots[currentSlide]) dots[currentSlide].classList.add('active');
     }
 
     document.getElementById('nextSlide').onclick = () => showSlide(currentSlide + 1);
     document.getElementById('prevSlide').onclick = () => showSlide(currentSlide - 1);
+    dots.forEach((dot) => {
+      dot.onclick = () => showSlide(Number(dot.dataset.slide));
+    });
 
     setInterval(() => {
       showSlide(currentSlide + 1);
@@ -590,6 +776,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
 
     let currentUser = JSON.parse(localStorage.getItem('mindclass_user')) || null;
     let currentAprendeTab = 'dudas';
+    let currentTaskFilter = 'all';
 
     function getUserUniqueKey() {
       if (!currentUser || !currentUser.email) return null;
@@ -617,7 +804,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
             firebase.auth().signOut();
             sLoad.classList.remove('on');
             ov.classList.remove('on');
-            alert("Acceso denegado: Debes iniciar sesión con tu correo institucional @colegiomilagrosdedios.edu.pe");
+            showToast("Acceso denegado: Usa tu correo institucional @colegiomilagrosdedios.edu.pe", "error");
             return;
           }
           currentUser = {
@@ -630,26 +817,39 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           setTimeout(() => {
             sLoad.classList.remove('on');
             sAula.classList.add('on');
-          }, 800);
+          }, 600);
         })
         .catch(() => {
           setTimeout(() => {
             sLoad.classList.remove('on');
             sAula.classList.add('on');
-          }, 800);
+          }, 600);
         });
     };
 
-    if(cl) cl.onclick = () => ov.classList.remove('on');
+    if (cl) cl.onclick = () => ov.classList.remove('on');
+    if (ov) {
+      ov.addEventListener('click', (e) => {
+        if (e.target === ov) ov.classList.remove('on');
+      });
+    }
 
-    if(sAula) {
+    // Cerrar modales con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (ov && ov.classList.contains('on')) ov.classList.remove('on');
+        togglePublishModal(false);
+      }
+    });
+
+    if (sAula) {
       sAula.onsubmit = (e) => {
         e.preventDefault();
         const selectedGrade = gr.value;
         const enteredCode = co.value.trim().toUpperCase();
         const correctCode = gradeCodes[selectedGrade];
 
-        if(!selectedGrade || enteredCode !== correctCode){
+        if (!selectedGrade || enteredCode !== correctCode) {
           co.classList.add('bad');
           er.textContent = 'Código de aula incorrecto para el grado seleccionado.';
           co.parentElement.classList.add('shake');
@@ -657,8 +857,9 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           return;
         }
         er.textContent = '';
+        co.classList.remove('bad');
         
-        if(!currentUser) {
+        if (!currentUser) {
           currentUser = {
             id: 'user_' + Date.now(),
             name: 'Estudiante Milagros de Dios',
@@ -673,10 +874,19 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         localStorage.setItem('mindclass_user', JSON.stringify(currentUser));
         ov.classList.remove('on');
         enterDashboard();
+        showToast(`¡Bienvenido al aula de ${selectedGrade}!`, "success");
       };
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const dateBadge = document.getElementById('currentDateBadge');
+      if (dateBadge) {
+        dateBadge.textContent = new Date().toLocaleDateString('es-PE', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short'
+        });
+      }
       if (currentUser && currentUser.grade) {
         enterDashboard();
       }
@@ -693,16 +903,20 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
 
     function updateUserUI() {
       if (!currentUser) return;
+      const firstName = currentUser.name.split(' ')[0];
+      const welcomeTitle = document.getElementById('welcomeBannerTitle');
+      if (welcomeTitle) welcomeTitle.textContent = `¡Hola, ${firstName}! Listo para estudiar`;
+
       const sidebarName = document.getElementById('sidebarUserName');
       if (sidebarName) sidebarName.textContent = currentUser.name;
 
       const sidebarGrade = document.getElementById('sidebarUserGrade');
-      if (sidebarGrade) sidebarGrade.textContent = 'Grado: ' + currentUser.grade;
+      if (sidebarGrade) sidebarGrade.textContent = currentUser.grade;
 
       const avatar = document.getElementById('userAvatar');
       if (avatar) {
         if (currentUser.photo) {
-          avatar.innerHTML = `<img src="${currentUser.photo}" class="w-full h-full rounded-full object-cover">`;
+          avatar.innerHTML = `<img src="${currentUser.photo}" alt="Avatar" class="w-full h-full object-cover">`;
         } else {
           avatar.textContent = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
         }
@@ -715,14 +929,14 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('bg-accentBlue', 'text-white', 'shadow-md');
+        btn.classList.remove('bg-accentBlue', 'text-white', 'shadow-md', 'shadow-accentBlue/20');
         btn.classList.add('text-slate-400');
       });
 
       const activeNav = document.getElementById('nav-' + sectionId);
       if (activeNav) {
         activeNav.classList.remove('text-slate-400');
-        activeNav.classList.add('bg-accentBlue', 'text-white', 'shadow-md');
+        activeNav.classList.add('bg-accentBlue', 'text-white', 'shadow-md', 'shadow-accentBlue/20');
       }
 
       if (sectionId === 'chat-salon') initChatSalonListener();
@@ -736,14 +950,14 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.aprende-tab-btn').forEach(btn => {
-        btn.classList.remove('text-white', 'border-accentBlue');
-        btn.classList.add('text-slate-400', 'border-transparent');
+        btn.classList.remove('bg-accentBlue', 'text-white');
+        btn.classList.add('text-slate-400');
       });
 
       const activeTab = document.getElementById('tab-' + tabId);
       if (activeTab) {
-        activeTab.classList.remove('text-slate-400', 'border-transparent');
-        activeTab.classList.add('text-white', 'border-accentBlue');
+        activeTab.classList.remove('text-slate-400');
+        activeTab.classList.add('bg-accentBlue', 'text-white');
       }
 
       const btnText = document.getElementById('publishBtnText');
@@ -793,15 +1007,37 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       }
     }
 
+    const publishModalEl = document.getElementById('publishModal');
+    if (publishModalEl) {
+      publishModalEl.addEventListener('click', (e) => {
+        if (e.target === publishModalEl) togglePublishModal(false);
+      });
+    }
+
     // GESTOR DE TAREAS
+    function setTaskFilter(filter) {
+      currentTaskFilter = filter;
+      document.querySelectorAll('.task-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-accentBlue', 'text-white');
+        btn.classList.add('bg-darkBg', 'text-slate-400');
+      });
+      const activeBtn = document.getElementById('filter-' + filter);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-darkBg', 'text-slate-400');
+        activeBtn.classList.add('bg-accentBlue', 'text-white');
+      }
+      renderUserTasks();
+    }
+
     function handleCreateTask(e) {
       e.preventDefault();
       const userKey = getUserUniqueKey();
       if (!userKey) return;
 
-      const title = document.getElementById('taskTitle').value;
+      const title = document.getElementById('taskTitle').value.trim();
       const subject = document.getElementById('taskSubject').value;
       const date = document.getElementById('taskDate').value;
+      if (!title) return;
 
       const newTask = {
         id: 'task_' + Date.now(),
@@ -812,12 +1048,13 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       };
 
       let tasks = JSON.parse(localStorage.getItem('mindclass_tasks_' + userKey)) || [];
-      tasks.push(newTask);
+      tasks.unshift(newTask);
       localStorage.setItem('mindclass_tasks_' + userKey, JSON.stringify(tasks));
 
       document.getElementById('taskTitle').value = '';
       document.getElementById('taskDate').value = '';
       renderUserTasks();
+      showToast("Tarea agregada a tu lista", "success");
     }
 
     function renderUserTasks() {
@@ -826,30 +1063,52 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
 
       const container = document.getElementById('tasksListContainer');
       const counter = document.getElementById('taskCounter');
+      const clearBtn = document.getElementById('clearDoneBtn');
       if (!container) return;
 
-      const tasks = JSON.parse(localStorage.getItem('mindclass_tasks_' + userKey)) || [];
-      if (counter) counter.textContent = tasks.length + (tasks.length === 1 ? ' tarea' : ' tareas');
+      const allTasks = JSON.parse(localStorage.getItem('mindclass_tasks_' + userKey)) || [];
+      const pendingCount = allTasks.filter(t => !t.completed).length;
+      const doneCount = allTasks.filter(t => t.completed).length;
+
+      if (counter) {
+        counter.textContent = `${pendingCount} pendiente${pendingCount === 1 ? '' : 's'}`;
+      }
+      if (clearBtn) {
+        if (doneCount > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      const filteredTasks = allTasks.filter(t => {
+        if (currentTaskFilter === 'pending') return !t.completed;
+        if (currentTaskFilter === 'done') return t.completed;
+        return true;
+      });
+
       container.innerHTML = '';
 
-      if (tasks.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">No tienes tareas pendientes agregadas.</p>';
+      if (filteredTasks.length === 0) {
+        const emptyText = currentTaskFilter === 'done'
+          ? 'Aún no has completado ninguna tarea.'
+          : 'No tienes tareas pendientes en esta vista.';
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">${emptyText}</p>`;
         return;
       }
 
-      tasks.forEach((task) => {
+      filteredTasks.forEach((task) => {
         const itemDiv = document.createElement('div');
-        itemDiv.className = `bg-darkBg border border-borderBg rounded-xl p-3.5 flex items-center justify-between gap-3 transition-all ${task.completed ? 'opacity-60' : ''}`;
+        itemDiv.className = `bg-darkBg border border-borderBg hover:border-slate-600 rounded-xl p-3.5 flex items-center justify-between gap-3 transition-all ${task.completed ? 'opacity-65' : ''}`;
         itemDiv.innerHTML = `
           <div class="flex items-center space-x-3 min-w-0">
-            <input type="checkbox" ${task.completed ? 'checked' : ''} onclick="toggleTaskComplete('${task.id}')" class="w-4 h-4 accent-accentBlue rounded cursor-pointer">
+            <input type="checkbox" ${task.completed ? 'checked' : ''} onclick="toggleTaskComplete('${task.id}')" class="w-4 h-4 accent-accentBlue rounded cursor-pointer shrink-0">
             <div class="min-w-0">
-              <span class="text-[10px] bg-accentBlue/20 text-accentBlue font-bold px-2 py-0.5 rounded">${task.subject}</span>
-              <h4 class="text-xs font-bold text-white truncate mt-1 ${task.completed ? 'line-through text-slate-500' : ''}">${task.title}</h4>
-              <p class="text-[10px] text-amber-400 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i>Fecha límite: <strong>${task.date}</strong></p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] bg-accentBlue/20 text-accentBlue font-bold px-2 py-0.5 rounded-md">${escapeHTML(task.subject)}</span>
+                <span class="text-[10px] text-amber-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(task.date)}</span>
+              </div>
+              <h4 class="text-xs font-bold text-white truncate mt-1.5 ${task.completed ? 'line-through text-slate-500' : ''}">${escapeHTML(task.title)}</h4>
             </div>
           </div>
-          <button onclick="deleteTask('${task.id}')" class="text-slate-500 hover:text-red-400 text-xs p-1" title="Eliminar tarea">
+          <button type="button" onclick="deleteTask('${task.id}')" class="text-slate-500 hover:text-pinkAccent text-xs p-1.5 rounded-lg hover:bg-pinkAccent/10 transition-colors shrink-0" title="Eliminar tarea">
             <i class="fa-solid fa-trash"></i>
           </button>
         `;
@@ -878,11 +1137,48 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       renderUserTasks();
     }
 
+    function clearCompletedTasks() {
+      const userKey = getUserUniqueKey();
+      if (!userKey) return;
+      let tasks = JSON.parse(localStorage.getItem('mindclass_tasks_' + userKey)) || [];
+      tasks = tasks.filter(t => !t.completed);
+      localStorage.setItem('mindclass_tasks_' + userKey, JSON.stringify(tasks));
+      renderUserTasks();
+      showToast("Tareas completadas eliminadas", "info");
+    }
+
     // TEMPORIZADOR POMODORO
     let timerInterval = null;
-    const totalTime = 25 * 60;
+    let totalTime = 25 * 60;
     let timeLeft = totalTime;
     const circleCircumference = 264;
+
+    function setPomodoroMode(minutes, label) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalTime = minutes * 60;
+      timeLeft = totalTime;
+      updateTimerDisplay();
+
+      const sub = document.getElementById('timerModeSub');
+      if (sub) sub.textContent = label;
+
+      const statusLabel = document.getElementById('timerStatusLabel');
+      if (statusLabel) {
+        statusLabel.textContent = 'Listo para iniciar';
+        statusLabel.className = 'text-[10px] text-slate-400 uppercase tracking-widest font-bold mt-1';
+      }
+
+      document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+        btn.classList.remove('bg-accentBlue', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+      const activeMode = document.getElementById('mode-' + minutes);
+      if (activeMode) {
+        activeMode.classList.remove('text-slate-400');
+        activeMode.classList.add('bg-accentBlue', 'text-white');
+      }
+    }
 
     function updateTimerDisplay() {
       const minutes = Math.floor(timeLeft / 60);
@@ -903,7 +1199,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       const statusLabel = document.getElementById('timerStatusLabel');
       if (statusLabel) {
         statusLabel.textContent = 'Enfoque Activo';
-        statusLabel.className = 'text-[9px] text-emerald-400 uppercase tracking-widest font-bold';
+        statusLabel.className = 'text-[10px] text-emerald-400 uppercase tracking-widest font-bold mt-1';
       }
       timerInterval = setInterval(() => {
         if (timeLeft > 0) {
@@ -912,7 +1208,11 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         } else {
           clearInterval(timerInterval);
           timerInterval = null;
-          alert("¡Tiempo de estudio cumplido! Tómate 5 minutos de descanso.");
+          if (statusLabel) {
+            statusLabel.textContent = 'Sesión completada';
+            statusLabel.className = 'text-[10px] text-accentBlue uppercase tracking-widest font-bold mt-1';
+          }
+          showToast("¡Tiempo cumplido! Tómate unos minutos de descanso.", "success");
         }
       }, 1000);
     }
@@ -923,7 +1223,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       const statusLabel = document.getElementById('timerStatusLabel');
       if (statusLabel) {
         statusLabel.textContent = 'Pausado';
-        statusLabel.className = 'text-[9px] text-amber-400 uppercase tracking-widest font-bold';
+        statusLabel.className = 'text-[10px] text-amber-400 uppercase tracking-widest font-bold mt-1';
       }
     }
 
@@ -935,7 +1235,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       const statusLabel = document.getElementById('timerStatusLabel');
       if (statusLabel) {
         statusLabel.textContent = 'Listo para iniciar';
-        statusLabel.className = 'text-[9px] text-slate-400 uppercase tracking-widest font-bold';
+        statusLabel.className = 'text-[10px] text-slate-400 uppercase tracking-widest font-bold mt-1';
       }
     }
 
@@ -943,10 +1243,10 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
     function handleUniversalPublish(e) {
       e.preventDefault();
       const subject = document.getElementById('pubSubject').value;
-      const title = document.getElementById('pubTitle').value;
-      const content = document.getElementById('pubContent').value;
+      const title = document.getElementById('pubTitle').value.trim();
+      const content = document.getElementById('pubContent').value.trim();
       const userKey = getUserUniqueKey();
-      if (!userKey || !currentUser) return;
+      if (!userKey || !currentUser || !title || !content) return;
 
       let targetNode = 'aprendeJunto/dudas';
       if (currentAprendeTab === 'flashcards') targetNode = 'aprendeJunto/flashcards';
@@ -967,6 +1267,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         togglePublishModal(false);
         document.getElementById('pubTitle').value = '';
         document.getElementById('pubContent').value = '';
+        showToast("Publicado correctamente en Aprende Junto", "success");
       });
     }
 
@@ -980,7 +1281,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         container.innerHTML = '';
         const data = snapshot.val();
         if (!data) {
-          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">No hay publicaciones activas en Dudas.</p>';
+          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-8">No hay publicaciones activas en Dudas.</p>';
           return;
         }
         Object.keys(data).reverse().forEach(key => {
@@ -989,18 +1290,18 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           const hasVoted = userKey && voters[userKey];
 
           const card = document.createElement('div');
-          card.className = "bg-cardBg border border-borderBg rounded-2xl p-5 space-y-3";
+          card.className = "bg-cardBg border border-borderBg hover:border-slate-600 rounded-2xl p-5 space-y-3 transition-colors";
           card.innerHTML = `
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] bg-accentBlue/20 text-accentBlue font-bold px-2.5 py-1 rounded-md border border-accentBlue/30">${item.subject}</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] bg-accentBlue/20 text-accentBlue font-bold px-2.5 py-1 rounded-lg border border-accentBlue/30">${escapeHTML(item.subject)}</span>
               <span class="text-[10px] text-slate-500">${new Date(item.timestamp || Date.now()).toLocaleDateString()}</span>
             </div>
-            <h3 class="font-bold text-white text-sm">${item.title}</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">${item.content}</p>
-            <div class="flex items-center justify-between pt-2 border-t border-borderBg text-xs text-slate-400">
-              <span>Por: <strong class="text-slate-200">${item.author}</strong></span>
-              <button onclick="toggleLike('dudas', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1 transition-colors">
-                <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i><span>(${item.likes || 0})</span>
+            <h3 class="font-bold text-white text-sm">${escapeHTML(item.title)}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(item.content)}</p>
+            <div class="flex items-center justify-between pt-2.5 border-t border-borderBg text-xs text-slate-400">
+              <span>Por: <strong class="text-slate-200">${escapeHTML(item.author)}</strong></span>
+              <button type="button" onclick="toggleLike('dudas', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1.5 transition-colors">
+                <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up"></i><span>Útil (${item.likes || 0})</span>
               </button>
             </div>
           `;
@@ -1015,8 +1316,8 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         const data = snapshot.val();
         
         const defaultCards = {
-          fc1: { subject: "Matemática", title: "¿Cuál es la fórmula de la diferencia de cuadrados?", content: "a² - b² = (a + b) (a - b)" },
-          fc2: { subject: "CyT(Ciencia y Tecnología)", title: "¿Qué mide la aceleración en el MRUV?", content: "El cambio de velocidad por cada unidad de tiempo." }
+          fc1: { subject: "Matemática", title: "¿Cuál es la fórmula de la diferencia de cuadrados?", content: "a² - b² = (a + b) (a - b)", isExample: true },
+          fc2: { subject: "CyT(Ciencia y Tecnología)", title: "¿Qué mide la aceleración en el MRUV?", content: "El cambio de velocidad por cada unidad de tiempo.", isExample: true }
         };
         
         const cardsToRender = data ? { ...defaultCards, ...data } : defaultCards;
@@ -1024,32 +1325,34 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         Object.keys(cardsToRender).forEach(key => {
           const item = cardsToRender[key];
           const cardDiv = document.createElement('div');
-          cardDiv.className = "bg-darkBg border border-borderBg rounded-xl p-5 cursor-pointer transition-all space-y-2 hover:border-accentBlue text-center select-none";
+          cardDiv.className = "bg-cardBg border border-borderBg rounded-2xl p-5 cursor-pointer transition-all space-y-2.5 hover:border-accentBlue text-center select-none min-h-[140px] flex flex-col justify-center";
           
           let isFlipped = false;
-          cardDiv.innerHTML = `
-            <span class="text-[10px] text-accentBlue font-bold uppercase">${item.subject} • Flashcard</span>
-            <h4 class="text-xs font-bold text-white">${item.title}</h4>
-            <p class="text-[11px] text-slate-400 italic pt-1">(Haz clic para ver la respuesta)</p>
-          `;
+          const badgeExtra = item.isExample ? ' • Ejemplo' : '';
 
+          const renderFront = () => {
+            cardDiv.className = "bg-cardBg border border-borderBg rounded-2xl p-5 cursor-pointer transition-all space-y-2.5 hover:border-accentBlue text-center select-none min-h-[140px] flex flex-col justify-center";
+            cardDiv.innerHTML = `
+              <span class="text-[10px] text-accentBlue font-bold uppercase tracking-wider">${escapeHTML(item.subject)}${badgeExtra}</span>
+              <h4 class="text-xs md:text-sm font-bold text-white leading-snug">${escapeHTML(item.title)}</h4>
+              <p class="text-[11px] text-slate-400 pt-1"><i class="fa-solid fa-rotate mr-1"></i>Haz clic para ver la respuesta</p>
+            `;
+          };
+
+          const renderBack = () => {
+            cardDiv.className = "bg-accentBlue/15 border border-accentBlue rounded-2xl p-5 cursor-pointer transition-all space-y-2.5 text-center select-none min-h-[140px] flex flex-col justify-center";
+            cardDiv.innerHTML = `
+              <span class="text-[10px] text-sky-300 font-bold uppercase tracking-wider">${escapeHTML(item.subject)} • Respuesta</span>
+              <h4 class="text-xs md:text-sm font-bold text-white leading-snug">${escapeHTML(item.content)}</h4>
+              <p class="text-[11px] text-sky-200/80 pt-1"><i class="fa-solid fa-rotate mr-1"></i>Haz clic para volver a la pregunta</p>
+            `;
+          };
+
+          renderFront();
           cardDiv.addEventListener('click', () => {
             isFlipped = !isFlipped;
-            if (isFlipped) {
-              cardDiv.className = "bg-accentBlue/20 border border-accentBlue rounded-xl p-5 cursor-pointer transition-all space-y-2 text-center select-none";
-              cardDiv.innerHTML = `
-                <span class="text-[10px] text-sky-300 font-bold uppercase">${item.subject} • Respuesta</span>
-                <h4 class="text-xs font-bold text-white">${item.content}</h4>
-                <p class="text-[11px] text-sky-200/70 italic pt-1">(Haz clic para volver a la pregunta)</p>
-              `;
-            } else {
-              cardDiv.className = "bg-darkBg border border-borderBg rounded-xl p-5 cursor-pointer transition-all space-y-2 hover:border-accentBlue text-center select-none";
-              cardDiv.innerHTML = `
-                <span class="text-[10px] text-accentBlue font-bold uppercase">${item.subject} • Flashcard</span>
-                <h4 class="text-xs font-bold text-white">${item.title}</h4>
-                <p class="text-[11px] text-slate-400 italic pt-1">(Haz clic para ver la respuesta)</p>
-              `;
-            }
+            if (isFlipped) renderBack();
+            else renderFront();
           });
           container.appendChild(cardDiv);
         });
@@ -1061,7 +1364,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
         container.innerHTML = '';
         const data = snapshot.val();
         if (!data) {
-          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6 col-span-2">Aún no hay apuntes compartidos. ¡Sé el primero en subir uno!</p>';
+          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-8 col-span-2">Aún no hay apuntes compartidos. ¡Sé el primero en subir uno!</p>';
           return;
         }
         Object.keys(data).reverse().forEach(key => {
@@ -1070,15 +1373,17 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           const hasVoted = userKey && voters[userKey];
 
           const card = document.createElement('div');
-          card.className = "bg-darkBg border border-borderBg rounded-xl p-3.5 space-y-2";
+          card.className = "bg-cardBg border border-borderBg hover:border-slate-600 rounded-2xl p-4 space-y-2.5 transition-colors flex flex-col justify-between";
           card.innerHTML = `
-            <span class="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold">${item.subject}</span>
-            <h4 class="text-xs font-bold text-white">${item.title}</h4>
-            <p class="text-[11px] text-slate-300">${item.content}</p>
-            <div class="flex justify-between items-center text-[10px] text-slate-500 pt-2 border-t border-borderBg/50">
-              <span>Aportado por: ${item.author}</span>
-              <button onclick="toggleLike('apuntes', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1 transition-colors">
-                <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up mr-1"></i>Útil (${item.likes || 0})
+            <div class="space-y-2">
+              <span class="inline-block text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2.5 py-0.5 rounded-lg font-bold">${escapeHTML(item.subject)}</span>
+              <h4 class="text-xs md:text-sm font-bold text-white">${escapeHTML(item.title)}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(item.content)}</p>
+            </div>
+            <div class="flex justify-between items-center text-[10px] text-slate-400 pt-2.5 border-t border-borderBg/70">
+              <span>Por: <strong class="text-slate-200">${escapeHTML(item.author)}</strong></span>
+              <button type="button" onclick="toggleLike('apuntes', '${key}')" class="${hasVoted ? 'text-accentBlue font-bold' : 'text-slate-400'} hover:text-accentBlue flex items-center gap-1 transition-colors">
+                <i class="${hasVoted ? 'fa-solid' : 'fa-regular'} fa-thumbs-up mr-0.5"></i>Útil (${item.likes || 0})
               </button>
             </div>
           `;
@@ -1110,10 +1415,10 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
     // VOZ ESCOLAR
     function handleVozEscolarSubmit(e) {
       e.preventDefault();
-      const title = document.getElementById('vozTitle').value;
-      const desc = document.getElementById('vozDesc').value;
+      const title = document.getElementById('vozTitle').value.trim();
+      const desc = document.getElementById('vozDesc').value.trim();
       const userKey = getUserUniqueKey();
-      if (!userKey || !currentUser) return;
+      if (!userKey || !currentUser || !title || !desc) return;
 
       const newPropuesta = {
         title: title,
@@ -1128,6 +1433,7 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       database.ref('vozEscolar').push(newPropuesta).then(() => {
         document.getElementById('vozTitle').value = '';
         document.getElementById('vozDesc').value = '';
+        showToast("Tu propuesta fue publicada en VozEscolar", "success");
       });
     }
 
@@ -1135,34 +1441,39 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
       const userKey = getUserUniqueKey();
       database.ref('vozEscolar').on('value', (snapshot) => {
         const container = document.getElementById('vozFeedContainer');
+        const badge = document.getElementById('vozCountBadge');
         if (!container) return;
         container.innerHTML = '';
         const data = snapshot.val();
         if (!data) {
-          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">No hay propuestas activas en este momento.</p>';
+          if (badge) badge.textContent = '0 propuestas';
+          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">No hay propuestas activas en este momento.</p>';
           return;
         }
-        Object.keys(data).reverse().forEach(key => {
+        const keys = Object.keys(data).reverse();
+        if (badge) badge.textContent = `${keys.length} propuesta${keys.length === 1 ? '' : 's'}`;
+
+        keys.forEach(key => {
           const item = data[key];
           const voters = item.voters || {};
           const hasVoted = userKey && voters[userKey];
 
           const card = document.createElement('div');
-          card.className = "bg-darkBg border border-borderBg rounded-xl p-4 space-y-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+          card.className = "bg-darkBg border border-borderBg hover:border-slate-600 rounded-xl p-4 space-y-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors";
           card.innerHTML = `
             <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2 text-[10px] text-slate-400">
-                <span class="text-purple-400 font-bold">${item.author}</span>
+                <span class="text-purple-400 font-bold">${escapeHTML(item.author)}</span>
                 <span>•</span>
                 <span>${new Date(item.timestamp || Date.now()).toLocaleDateString()}</span>
               </div>
-              <h5 class="text-xs font-bold text-white">${item.title}</h5>
-              <p class="text-[11px] text-slate-300 leading-relaxed">${item.description}</p>
+              <h5 class="text-xs font-bold text-white">${escapeHTML(item.title)}</h5>
+              <p class="text-[11px] text-slate-300 leading-relaxed">${escapeHTML(item.description)}</p>
             </div>
-            <div class="flex items-center gap-3 self-end sm:self-center flex-shrink-0">
-              <button onclick="votePropuesta('${key}')" class="${hasVoted ? 'bg-purple-600 text-white border-purple-400 font-bold' : 'bg-purple-600/20 text-purple-300 border-purple-500/40'} hover:bg-purple-600 hover:text-white border px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+              <button type="button" onclick="votePropuesta('${key}')" class="${hasVoted ? 'bg-purple-600 text-white border-purple-400 font-bold shadow-md shadow-purple-600/25' : 'bg-purple-600/20 text-purple-300 border-purple-500/40'} hover:bg-purple-600 hover:text-white border px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
                 <i class="fa-solid fa-thumbs-up"></i>
-                <span>${hasVoted ? 'Votado' : 'Me parece bien'} (${item.votes || 0})</span>
+                <span>${hasVoted ? 'Votado' : 'Apoyar'} (${item.votes || 0})</span>
               </button>
             </div>
           `;
@@ -1214,16 +1525,16 @@ html,body{background:var(--bg);color:#1a1833;font-family:'Outfit',system-ui,sans
           msgDiv.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'} space-y-1`;
           msgDiv.innerHTML = `
             <div class="flex items-center gap-2 text-[10px] text-slate-400">
-              <span class="font-bold ${isMe ? 'text-accentBlue' : 'text-emerald-400'}">${isMe ? 'Tú' : msg.author}</span>
+              <span class="font-bold ${isMe ? 'text-accentBlue' : 'text-emerald-400'}">${isMe ? 'Tú' : escapeHTML(msg.author)}</span>
               <span>•</span>
               <span>${new Date(msg.timestamp || Date.now()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
             </div>
-            <div class="max-w-[80%] rounded-2xl px-4 py-2 text-xs leading-relaxed ${
+            <div class="max-w-[82%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed ${
               isMe 
               ? 'bg-accentBlue text-white rounded-tr-none shadow-md shadow-accentBlue/20' 
               : 'bg-sidebarBg border border-borderBg text-slate-200 rounded-tl-none'
             }">
-              ${msg.text}
+              ${escapeHTML(msg.text)}
             </div>
           `;
           container.appendChild(msgDiv);
